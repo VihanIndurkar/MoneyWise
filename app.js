@@ -4,7 +4,9 @@ const COLORS = ['#536df0','#18a77b','#f0a44b','#a27be8','#e36b73','#6f879e'];
 const categories = ['Pocket money','Food & snacks','Travel','Books & study','Entertainment','Other'];
 const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const money = n => '₹' + Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const parseDate = s => { if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(s||'')) return null; const [y,m,day]=s.split('-').map(Number); const d=new Date(y,m-1,day); return d.getFullYear()!==y||d.getMonth()!==m-1||d.getDate()!==day?null:d; };
+const parseDate = 
+const parseDate = s => { if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return null; const [y,m,day]=s.split('-').map(Number); const d=new Date(y,m-1,day); return d.getFullYear()!==y||d.getMonth()!==m-1||d.getDate()!==day?null:d; };
+
 const fmtDate = s => parseDate(s)?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) || s;
 const daysBetween = (a,b) => Math.ceil((b-a)/86400000);
 const demo = () => {
